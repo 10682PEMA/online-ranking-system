@@ -1,0 +1,47 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <iomanip>
+
+using namespace std;
+
+// Structure to hold student data
+struct Participant {
+    string name;
+    int score;
+};
+
+// Comparator to sort participants by score (descending)
+bool compareByScore(const Participant &a, const Participant &b) {
+    return a.score > b.score;
+}
+
+int main() {
+    int n;
+    cout << "Enter the number of participants: ";
+    cin >> n;
+
+    vector<Participant> participants(n);
+
+    // Input participant data
+    for (int i = 0; i < n; ++i) {
+        cout << "Enter name of participant " << i + 1 << ": ";
+        cin >> participants[i].name;
+
+        cout << "Enter score of " << participants[i].name << ": ";
+        cin >> participants[i].score;
+    }
+
+    // Sort the participants by score in descending order
+    sort(participants.begin(), participants.end(), compareByScore);
+
+    // Display rankings
+    cout << "\n----- Ranking -----\n";
+    cout << left << setw(10) << "Rank" << setw(20) << "Name" << "Score" << endl;
+
+    for (int i = 0; i < n; ++i) {
+        cout << left << setw(10) << i + 1 << setw(20) << participants[i].name << participants[i].score << endl;
+    }
+
+    return 0;
+}
